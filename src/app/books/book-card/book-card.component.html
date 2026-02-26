@@ -1,0 +1,14 @@
+<div class="book-card" [class.unavailable]="!isAvailable" [appHighlight]="'#e8eaf6'" [routerLink]="['/books', book.id]">
+  <div class="book-title">{{ book.title }}</div>
+  <div class="book-meta">{{ book.category | titlecase }} &bull; {{ book.publishedYear }}</div>
+  <div class="book-desc">{{ book.body | truncate:120 }}</div>
+  <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+    <span class="badge" [class.available]="isAvailable" [class.unavailable]="!isAvailable">
+      {{ isAvailable ? book.availableCopies + ' available' : 'Unavailable' }}
+    </span>
+    <span class="badge category">{{ book.category }}</span>
+  </div>
+  <button *ngIf="showBorrowBtn && isAvailable" class="btn btn-success btn-sm" (click)="onBorrow($event)">
+    Borrow
+  </button>
+</div>

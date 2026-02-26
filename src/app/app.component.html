@@ -1,0 +1,26 @@
+<nav>
+  <a class="brand" routerLink="/">📚 Library Manager</a>
+
+  <a routerLink="/books" routerLinkActive="active">Catalogue</a>
+
+  <ng-container *ngIf="currentUser">
+    <a *ngIf="!auth.isLibrarian" routerLink="/my-books" routerLinkActive="active">My Books</a>
+    <ng-container *ngIf="auth.isLibrarian">
+      <a routerLink="/librarian/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/librarian/books" routerLinkActive="active">Manage Books</a>
+      <a routerLink="/librarian/users" routerLinkActive="active">Users</a>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="!currentUser">
+    <a routerLink="/auth/login" routerLinkActive="active">Login</a>
+    <a routerLink="/auth/register" routerLinkActive="active">Register</a>
+  </ng-container>
+
+  <ng-container *ngIf="currentUser">
+    <span class="user-name">{{ currentUser.fullName }}</span>
+    <button (click)="logout()">Logout</button>
+  </ng-container>
+</nav>
+
+<router-outlet></router-outlet>

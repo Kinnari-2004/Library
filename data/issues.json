@@ -1,0 +1,53 @@
+{
+  "issues": [
+    {
+      "id": 1000,
+      "bookId": 1,
+      "userId": 104,
+      "issueDate": "2026-02-26T19:47:17.160Z",
+      "dueDate": "2026-03-19T19:47:17.160Z",
+      "returnDate": "2026-02-26T19:47:47.542Z",
+      "status": "returned",
+      "issuedBy": "KINNARI",
+      "returnedTo": "KINNARI",
+      "fineAmount": 0,
+      "finePaid": false,
+      "renewalCount": 1,
+      "maxRenewals": 2,
+      "notes": ""
+    },
+    {
+      "id": 1001,
+      "bookId": 2,
+      "userId": 104,
+      "issueDate": "2026-02-26T19:48:17.735Z",
+      "dueDate": "2026-03-12T19:48:17.735Z",
+      "returnDate": null,
+      "status": "issued",
+      "issuedBy": "KINNARI",
+      "returnedTo": null,
+      "fineAmount": 0,
+      "finePaid": false,
+      "renewalCount": 0,
+      "maxRenewals": 2,
+      "notes": ""
+    },
+    {
+      "id": 1002,
+      "bookId": 5,
+      "userId": 104,
+      "issueDate": "2026-02-26T19:50:02.521Z",
+      "dueDate": "2026-03-12T19:50:02.521Z",
+      "returnDate": null,
+      "status": "issued",
+      "issuedBy": "KINNARI",
+      "returnedTo": null,
+      "fineAmount": 0,
+      "finePaid": false,
+      "renewalCount": 0,
+      "maxRenewals": 2,
+      "notes": ""
+    }
+  ],
+  "nextId": 1003
+}

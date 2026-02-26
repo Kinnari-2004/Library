@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="page-header">
+    <h1>My Books</h1>
+    <ng-container *ngIf="auth.currentUser as user">
+      <span class="user-greeting">Welcome, {{ user.fullName }}</span>
+    </ng-container>
+  </div>
+
+  <div *ngIf="successMsg" class="alert alert-success">{{ successMsg }}</div>
+  <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <!-- Fines Summary -->
+  <div *ngIf="fines && fines.unpaidFines > 0" class="card" style="border-left: 4px solid #c62828;">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <strong>Outstanding Fines:</strong>
+        <span style="color:#c62828;font-size:1.2rem;margin-left:8px">{{ fines.unpaidFines | currency }}</span>
+      </div>
+      <button class="btn btn-danger btn-sm" (click)="onPayAll()">Pay All Fines</button>
+    </div>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div *ngIf="!loading">
+    <div *ngIf="issues.length === 0" style="text-align:center;padding:60px;color:#999">
+      <p>You have no active loans.</p>
+    </div>
+
+    <table *ngIf="issues.length > 0">
+      <thead>
+        <tr><th>Book</th><th>Due Date</th><th>Status</th><th>Renewals</th><th>Fine</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let issue of issues; trackBy: trackById" [ngClass]="getStatusClass(issue)">
+          <td>{{ issue.book?.title || 'Book #' + issue.bookId }}</td>
+          <td>
+            {{ issue.dueDate | date:'mediumDate' }}<br>
+            <small style="color:#888">{{ issue.dueDate | daysUntil }}</small>
+          </td>
+          <td><span [class]="getStatusClass(issue)">{{ issue | overdueStatus }}</span></td>
+          <td>{{ issue.renewalCount }}/{{ issue.maxRenewals }}</td>
+          <td>{{ issue.fineAmount | currency }}</td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-secondary btn-sm" (click)="confirmReturn(issue.id)">Return</button>
+            <button class="btn btn-outline btn-sm"
+              [disabled]="issue.status === 'overdue' || issue.renewalCount >= issue.maxRenewals"
+              (click)="onRenew(issue.id)">Renew</button>
+            <button *ngIf="issue.fineAmount > 0 && !issue.finePaid"
+              class="btn btn-danger btn-sm"
+              (click)="payFineDirectly(issue.id)">Pay Fine</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-confirm-dialog
+    [visible]="showConfirm"
+    [message]="confirmMsg"
+    (confirmed)="onConfirm()"
+    (cancelled)="onCancel()">
+  </app-confirm-dialog>
+</div>

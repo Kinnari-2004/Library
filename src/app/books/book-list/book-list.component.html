@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Book Catalogue</h1>
+  </div>
+
+  <div *ngIf="successMsg" class="alert alert-success">{{ successMsg }}</div>
+  <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <div class="search-bar">
+    <input #searchInput type="text" placeholder="Search by title or ISBN..." />
+    <select [value]="selectedCategory" (change)="onCategoryChange($any($event.target).value)">
+      <option value="">All Categories</option>
+      <option *ngFor="let cat of categories; trackBy: trackByString" [value]="cat">{{ cat | titlecase }}</option>
+    </select>
+    <button class="btn btn-secondary btn-sm" (click)="onClearSearch()">Clear</button>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div *ngIf="!loading" class="books-grid">
+    <app-book-card
+      *ngFor="let book of books; trackBy: trackById"
+      [book]="book"
+      [showBorrowBtn]="auth.isLoggedIn && !auth.isLibrarian"
+      (borrowClicked)="onBorrow($event)">
+    </app-book-card>
+  </div>
+
+  <p *ngIf="!loading && books.length === 0" style="text-align:center;color:#999;padding:40px">No books found.</p>
+</div>

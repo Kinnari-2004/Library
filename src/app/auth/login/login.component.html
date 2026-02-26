@@ -1,0 +1,30 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>Library Login</h2>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" [(ngModel)]="username" required minlength="3"
+          #usernameCtrl="ngModel" placeholder="Enter username">
+        <div class="error-msg" *ngIf="usernameCtrl.touched && usernameCtrl.invalid">
+          <span *ngIf="usernameCtrl.errors?.['required']">Username is required.</span>
+          <span *ngIf="usernameCtrl.errors?.['minlength']">Minimum 3 characters.</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" [(ngModel)]="password" required minlength="6"
+          #passwordCtrl="ngModel" placeholder="Enter password">
+        <div class="error-msg" *ngIf="passwordCtrl.touched && passwordCtrl.invalid">
+          <span *ngIf="passwordCtrl.errors?.['required']">Password is required.</span>
+          <span *ngIf="passwordCtrl.errors?.['minlength']">Minimum 6 characters.</span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%" [disabled]="loginForm.invalid || loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+    <div class="auth-link">Don't have an account? <a routerLink="/auth/register">Register</a></div>
+  </div>
+</div>
